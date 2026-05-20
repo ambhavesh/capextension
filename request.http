@@ -1,0 +1,13 @@
+GET http://localhost:4004/odata/v4/northwind-srv/Products
+
+###
+
+POST http://localhost:4004/odata/v4/northwind-srv/Products
+Content-Type: application/json
+
+{
+    "ProductID": 21,
+    "ProductName": "Ghee",
+    "SupplierID": 1,
+    "CategoryID": 1
+}

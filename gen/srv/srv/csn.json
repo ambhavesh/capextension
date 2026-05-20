@@ -1,0 +1,1335 @@
+{
+  "definitions": {
+    "NORTHWIND_SRV": {
+      "@source": "srv/service.cds",
+      "kind": "service"
+    },
+    "NORTHWIND_SRV.Products": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "projection": {
+        "from": {
+          "ref": [
+            "Northwind.Products"
+          ]
+        },
+        "columns": [
+          {
+            "key": true,
+            "ref": [
+              "ProductID"
+            ]
+          },
+          {
+            "ref": [
+              "ProductName"
+            ]
+          },
+          {
+            "ref": [
+              "SupplierID"
+            ]
+          },
+          {
+            "ref": [
+              "CategoryID"
+            ]
+          }
+        ]
+      },
+      "elements": {
+        "ProductID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "ProductName": {
+          "type": "cds.String",
+          "length": 40,
+          "notNull": true
+        },
+        "SupplierID": {
+          "type": "cds.Integer"
+        },
+        "CategoryID": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "NORTHWIND_SRV.Employees": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "projection": {
+        "from": {
+          "ref": [
+            "Northwind.Employees"
+          ]
+        },
+        "columns": [
+          {
+            "key": true,
+            "ref": [
+              "EmployeeID"
+            ]
+          },
+          {
+            "ref": [
+              "LastName"
+            ]
+          },
+          {
+            "ref": [
+              "FirstName"
+            ]
+          },
+          {
+            "ref": [
+              "Title"
+            ]
+          }
+        ]
+      },
+      "elements": {
+        "EmployeeID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "LastName": {
+          "type": "cds.String",
+          "length": 20,
+          "notNull": true
+        },
+        "FirstName": {
+          "type": "cds.String",
+          "length": 10,
+          "notNull": true
+        },
+        "Title": {
+          "type": "cds.String",
+          "length": 30
+        }
+      }
+    },
+    "cds.outbox.Messages": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "timestamp": {
+          "type": "cds.Timestamp"
+        },
+        "target": {
+          "type": "cds.String"
+        },
+        "msg": {
+          "type": "cds.LargeString"
+        },
+        "attempts": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "partition": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "lastError": {
+          "type": "cds.LargeString"
+        },
+        "lastAttemptTimestamp": {
+          "type": "cds.Timestamp"
+        },
+        "status": {
+          "type": "cds.String",
+          "length": 23
+        },
+        "task": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "appid": {
+          "type": "cds.String",
+          "length": 255
+        }
+      }
+    },
+    "Northwind": {
+      "@source": "srv/external/Northwind.csn",
+      "kind": "service",
+      "@cds.external": true,
+      "@m.IsDefaultEntityContainer": "true"
+    },
+    "Northwind.Categories": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "CategoryID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "CategoryName": {
+          "type": "cds.String",
+          "length": 15,
+          "notNull": true
+        },
+        "Description": {
+          "type": "cds.String"
+        },
+        "Picture": {
+          "type": "cds.LargeBinary"
+        },
+        "Products": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "Northwind.Products",
+          "keys": []
+        }
+      }
+    },
+    "Northwind.CustomerDemographics": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "CustomerTypeID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10,
+          "notNull": true
+        },
+        "CustomerDesc": {
+          "type": "cds.String"
+        },
+        "Customers": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "Northwind.Customers",
+          "keys": []
+        }
+      }
+    },
+    "Northwind.Customers": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "CustomerID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 5,
+          "notNull": true
+        },
+        "CompanyName": {
+          "type": "cds.String",
+          "length": 40,
+          "notNull": true
+        },
+        "ContactName": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "ContactTitle": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "Address": {
+          "type": "cds.String",
+          "length": 60
+        },
+        "City": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "Region": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "PostalCode": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "Country": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "Phone": {
+          "type": "cds.String",
+          "length": 24
+        },
+        "Fax": {
+          "type": "cds.String",
+          "length": 24
+        },
+        "Orders": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "Northwind.Orders",
+          "keys": []
+        },
+        "CustomerDemographics": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "Northwind.CustomerDemographics",
+          "keys": []
+        }
+      }
+    },
+    "Northwind.Employees": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "EmployeeID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "LastName": {
+          "type": "cds.String",
+          "length": 20,
+          "notNull": true
+        },
+        "FirstName": {
+          "type": "cds.String",
+          "length": 10,
+          "notNull": true
+        },
+        "Title": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "TitleOfCourtesy": {
+          "type": "cds.String",
+          "length": 25
+        },
+        "BirthDate": {
+          "@odata.Type": "Edm.DateTime",
+          "@odata.Precision": 3,
+          "type": "cds.Timestamp"
+        },
+        "HireDate": {
+          "@odata.Type": "Edm.DateTime",
+          "@odata.Precision": 3,
+          "type": "cds.Timestamp"
+        },
+        "Address": {
+          "type": "cds.String",
+          "length": 60
+        },
+        "City": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "Region": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "PostalCode": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "Country": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "HomePhone": {
+          "type": "cds.String",
+          "length": 24
+        },
+        "Extension": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "Photo": {
+          "type": "cds.LargeBinary"
+        },
+        "Notes": {
+          "type": "cds.String"
+        },
+        "ReportsTo": {
+          "type": "cds.Integer"
+        },
+        "PhotoPath": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "Employees1": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "Northwind.Employees",
+          "keys": []
+        },
+        "Employee1": {
+          "type": "cds.Association",
+          "target": "Northwind.Employees",
+          "keys": []
+        },
+        "Orders": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "Northwind.Orders",
+          "keys": []
+        },
+        "Territories": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "Northwind.Territories",
+          "keys": []
+        }
+      }
+    },
+    "Northwind.Order_Details": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "OrderID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "ProductID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "UnitPrice": {
+          "type": "cds.Decimal",
+          "precision": 19,
+          "scale": 4,
+          "notNull": true
+        },
+        "Quantity": {
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "Discount": {
+          "@odata.Type": "Edm.Single",
+          "type": "cds.Double",
+          "notNull": true
+        },
+        "Order": {
+          "type": "cds.Association",
+          "target": "Northwind.Orders",
+          "keys": []
+        },
+        "Product": {
+          "type": "cds.Association",
+          "target": "Northwind.Products",
+          "keys": []
+        }
+      }
+    },
+    "Northwind.Orders": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "OrderID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "CustomerID": {
+          "type": "cds.String",
+          "length": 5
+        },
+        "EmployeeID": {
+          "type": "cds.Integer"
+        },
+        "OrderDate": {
+          "@odata.Type": "Edm.DateTime",
+          "@odata.Precision": 3,
+          "type": "cds.Timestamp"
+        },
+        "RequiredDate": {
+          "@odata.Type": "Edm.DateTime",
+          "@odata.Precision": 3,
+          "type": "cds.Timestamp"
+        },
+        "ShippedDate": {
+          "@odata.Type": "Edm.DateTime",
+          "@odata.Precision": 3,
+          "type": "cds.Timestamp"
+        },
+        "ShipVia": {
+          "type": "cds.Integer"
+        },
+        "Freight": {
+          "type": "cds.Decimal",
+          "precision": 19,
+          "scale": 4
+        },
+        "ShipName": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "ShipAddress": {
+          "type": "cds.String",
+          "length": 60
+        },
+        "ShipCity": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "ShipRegion": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "ShipPostalCode": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "ShipCountry": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "Customer": {
+          "type": "cds.Association",
+          "target": "Northwind.Customers",
+          "keys": []
+        },
+        "Employee": {
+          "type": "cds.Association",
+          "target": "Northwind.Employees",
+          "keys": []
+        },
+        "Order_Details": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "Northwind.Order_Details",
+          "keys": []
+        },
+        "Shipper": {
+          "type": "cds.Association",
+          "target": "Northwind.Shippers",
+          "keys": []
+        }
+      }
+    },
+    "Northwind.Products": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "ProductID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "ProductName": {
+          "type": "cds.String",
+          "length": 40,
+          "notNull": true
+        },
+        "SupplierID": {
+          "type": "cds.Integer"
+        },
+        "CategoryID": {
+          "type": "cds.Integer"
+        },
+        "QuantityPerUnit": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "UnitPrice": {
+          "type": "cds.Decimal",
+          "precision": 19,
+          "scale": 4
+        },
+        "UnitsInStock": {
+          "type": "cds.Integer"
+        },
+        "UnitsOnOrder": {
+          "type": "cds.Integer"
+        },
+        "ReorderLevel": {
+          "type": "cds.Integer"
+        },
+        "Discontinued": {
+          "type": "cds.Boolean",
+          "notNull": true
+        },
+        "Category": {
+          "type": "cds.Association",
+          "target": "Northwind.Categories",
+          "keys": []
+        },
+        "Order_Details": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "Northwind.Order_Details",
+          "keys": []
+        },
+        "Supplier": {
+          "type": "cds.Association",
+          "target": "Northwind.Suppliers",
+          "keys": []
+        }
+      }
+    },
+    "Northwind.Regions": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "RegionID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "RegionDescription": {
+          "type": "cds.String",
+          "length": 50,
+          "notNull": true
+        },
+        "Territories": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "Northwind.Territories",
+          "keys": []
+        }
+      }
+    },
+    "Northwind.Shippers": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "ShipperID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "CompanyName": {
+          "type": "cds.String",
+          "length": 40,
+          "notNull": true
+        },
+        "Phone": {
+          "type": "cds.String",
+          "length": 24
+        },
+        "Orders": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "Northwind.Orders",
+          "keys": []
+        }
+      }
+    },
+    "Northwind.Suppliers": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "SupplierID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "CompanyName": {
+          "type": "cds.String",
+          "length": 40,
+          "notNull": true
+        },
+        "ContactName": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "ContactTitle": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "Address": {
+          "type": "cds.String",
+          "length": 60
+        },
+        "City": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "Region": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "PostalCode": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "Country": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "Phone": {
+          "type": "cds.String",
+          "length": 24
+        },
+        "Fax": {
+          "type": "cds.String",
+          "length": 24
+        },
+        "HomePage": {
+          "type": "cds.String"
+        },
+        "Products": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "Northwind.Products",
+          "keys": []
+        }
+      }
+    },
+    "Northwind.Territories": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "TerritoryID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20,
+          "notNull": true
+        },
+        "TerritoryDescription": {
+          "type": "cds.String",
+          "length": 50,
+          "notNull": true
+        },
+        "RegionID": {
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "Region": {
+          "type": "cds.Association",
+          "target": "Northwind.Regions",
+          "keys": []
+        },
+        "Employees": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "Northwind.Employees",
+          "keys": []
+        }
+      }
+    },
+    "Northwind.Alphabetical_list_of_products": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "CategoryName": {
+          "key": true,
+          "type": "cds.String",
+          "length": 15,
+          "notNull": true
+        },
+        "Discontinued": {
+          "key": true,
+          "type": "cds.Boolean",
+          "notNull": true
+        },
+        "ProductID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "ProductName": {
+          "key": true,
+          "type": "cds.String",
+          "length": 40,
+          "notNull": true
+        },
+        "SupplierID": {
+          "type": "cds.Integer"
+        },
+        "CategoryID": {
+          "type": "cds.Integer"
+        },
+        "QuantityPerUnit": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "UnitPrice": {
+          "type": "cds.Decimal",
+          "precision": 19,
+          "scale": 4
+        },
+        "UnitsInStock": {
+          "type": "cds.Integer"
+        },
+        "UnitsOnOrder": {
+          "type": "cds.Integer"
+        },
+        "ReorderLevel": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "Northwind.Category_Sales_for_1997": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "CategoryName": {
+          "key": true,
+          "type": "cds.String",
+          "length": 15,
+          "notNull": true
+        },
+        "CategorySales": {
+          "type": "cds.Decimal",
+          "precision": 19,
+          "scale": 4
+        }
+      }
+    },
+    "Northwind.Current_Product_Lists": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "ProductID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "ProductName": {
+          "key": true,
+          "type": "cds.String",
+          "length": 40,
+          "notNull": true
+        }
+      }
+    },
+    "Northwind.Customer_and_Suppliers_by_Cities": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "CompanyName": {
+          "key": true,
+          "type": "cds.String",
+          "length": 40,
+          "notNull": true
+        },
+        "Relationship": {
+          "key": true,
+          "type": "cds.String",
+          "length": 9,
+          "notNull": true
+        },
+        "City": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "ContactName": {
+          "type": "cds.String",
+          "length": 30
+        }
+      }
+    },
+    "Northwind.Invoices": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "CustomerName": {
+          "key": true,
+          "type": "cds.String",
+          "length": 40,
+          "notNull": true
+        },
+        "Discount": {
+          "@odata.Type": "Edm.Single",
+          "key": true,
+          "type": "cds.Double",
+          "notNull": true
+        },
+        "OrderID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "ProductID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "ProductName": {
+          "key": true,
+          "type": "cds.String",
+          "length": 40,
+          "notNull": true
+        },
+        "Quantity": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "Salesperson": {
+          "key": true,
+          "type": "cds.String",
+          "length": 31,
+          "notNull": true
+        },
+        "ShipperName": {
+          "key": true,
+          "type": "cds.String",
+          "length": 40,
+          "notNull": true
+        },
+        "UnitPrice": {
+          "key": true,
+          "type": "cds.Decimal",
+          "precision": 19,
+          "scale": 4,
+          "notNull": true
+        },
+        "ShipName": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "ShipAddress": {
+          "type": "cds.String",
+          "length": 60
+        },
+        "ShipCity": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "ShipRegion": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "ShipPostalCode": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "ShipCountry": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "CustomerID": {
+          "type": "cds.String",
+          "length": 5
+        },
+        "Address": {
+          "type": "cds.String",
+          "length": 60
+        },
+        "City": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "Region": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "PostalCode": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "Country": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "OrderDate": {
+          "@odata.Type": "Edm.DateTime",
+          "@odata.Precision": 3,
+          "type": "cds.Timestamp"
+        },
+        "RequiredDate": {
+          "@odata.Type": "Edm.DateTime",
+          "@odata.Precision": 3,
+          "type": "cds.Timestamp"
+        },
+        "ShippedDate": {
+          "@odata.Type": "Edm.DateTime",
+          "@odata.Precision": 3,
+          "type": "cds.Timestamp"
+        },
+        "ExtendedPrice": {
+          "type": "cds.Decimal",
+          "precision": 19,
+          "scale": 4
+        },
+        "Freight": {
+          "type": "cds.Decimal",
+          "precision": 19,
+          "scale": 4
+        }
+      }
+    },
+    "Northwind.Order_Details_Extendeds": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "Discount": {
+          "@odata.Type": "Edm.Single",
+          "key": true,
+          "type": "cds.Double",
+          "notNull": true
+        },
+        "OrderID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "ProductID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "ProductName": {
+          "key": true,
+          "type": "cds.String",
+          "length": 40,
+          "notNull": true
+        },
+        "Quantity": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "UnitPrice": {
+          "key": true,
+          "type": "cds.Decimal",
+          "precision": 19,
+          "scale": 4,
+          "notNull": true
+        },
+        "ExtendedPrice": {
+          "type": "cds.Decimal",
+          "precision": 19,
+          "scale": 4
+        }
+      }
+    },
+    "Northwind.Order_Subtotals": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "OrderID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "Subtotal": {
+          "type": "cds.Decimal",
+          "precision": 19,
+          "scale": 4
+        }
+      }
+    },
+    "Northwind.Orders_Qries": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "CompanyName": {
+          "key": true,
+          "type": "cds.String",
+          "length": 40,
+          "notNull": true
+        },
+        "OrderID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "CustomerID": {
+          "type": "cds.String",
+          "length": 5
+        },
+        "EmployeeID": {
+          "type": "cds.Integer"
+        },
+        "OrderDate": {
+          "@odata.Type": "Edm.DateTime",
+          "@odata.Precision": 3,
+          "type": "cds.Timestamp"
+        },
+        "RequiredDate": {
+          "@odata.Type": "Edm.DateTime",
+          "@odata.Precision": 3,
+          "type": "cds.Timestamp"
+        },
+        "ShippedDate": {
+          "@odata.Type": "Edm.DateTime",
+          "@odata.Precision": 3,
+          "type": "cds.Timestamp"
+        },
+        "ShipVia": {
+          "type": "cds.Integer"
+        },
+        "Freight": {
+          "type": "cds.Decimal",
+          "precision": 19,
+          "scale": 4
+        },
+        "ShipName": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "ShipAddress": {
+          "type": "cds.String",
+          "length": 60
+        },
+        "ShipCity": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "ShipRegion": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "ShipPostalCode": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "ShipCountry": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "Address": {
+          "type": "cds.String",
+          "length": 60
+        },
+        "City": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "Region": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "PostalCode": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "Country": {
+          "type": "cds.String",
+          "length": 15
+        }
+      }
+    },
+    "Northwind.Product_Sales_for_1997": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "CategoryName": {
+          "key": true,
+          "type": "cds.String",
+          "length": 15,
+          "notNull": true
+        },
+        "ProductName": {
+          "key": true,
+          "type": "cds.String",
+          "length": 40,
+          "notNull": true
+        },
+        "ProductSales": {
+          "type": "cds.Decimal",
+          "precision": 19,
+          "scale": 4
+        }
+      }
+    },
+    "Northwind.Products_Above_Average_Prices": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "ProductName": {
+          "key": true,
+          "type": "cds.String",
+          "length": 40,
+          "notNull": true
+        },
+        "UnitPrice": {
+          "type": "cds.Decimal",
+          "precision": 19,
+          "scale": 4
+        }
+      }
+    },
+    "Northwind.Products_by_Categories": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "CategoryName": {
+          "key": true,
+          "type": "cds.String",
+          "length": 15,
+          "notNull": true
+        },
+        "Discontinued": {
+          "key": true,
+          "type": "cds.Boolean",
+          "notNull": true
+        },
+        "ProductName": {
+          "key": true,
+          "type": "cds.String",
+          "length": 40,
+          "notNull": true
+        },
+        "QuantityPerUnit": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "UnitsInStock": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "Northwind.Sales_by_Categories": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "CategoryID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "CategoryName": {
+          "key": true,
+          "type": "cds.String",
+          "length": 15,
+          "notNull": true
+        },
+        "ProductName": {
+          "key": true,
+          "type": "cds.String",
+          "length": 40,
+          "notNull": true
+        },
+        "ProductSales": {
+          "type": "cds.Decimal",
+          "precision": 19,
+          "scale": 4
+        }
+      }
+    },
+    "Northwind.Sales_Totals_by_Amounts": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "CompanyName": {
+          "key": true,
+          "type": "cds.String",
+          "length": 40,
+          "notNull": true
+        },
+        "OrderID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "SaleAmount": {
+          "type": "cds.Decimal",
+          "precision": 19,
+          "scale": 4
+        },
+        "ShippedDate": {
+          "@odata.Type": "Edm.DateTime",
+          "@odata.Precision": 3,
+          "type": "cds.Timestamp"
+        }
+      }
+    },
+    "Northwind.Summary_of_Sales_by_Quarters": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "OrderID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "ShippedDate": {
+          "@odata.Type": "Edm.DateTime",
+          "@odata.Precision": 3,
+          "type": "cds.Timestamp"
+        },
+        "Subtotal": {
+          "type": "cds.Decimal",
+          "precision": 19,
+          "scale": 4
+        }
+      }
+    },
+    "Northwind.Summary_of_Sales_by_Years": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "OrderID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "ShippedDate": {
+          "@odata.Type": "Edm.DateTime",
+          "@odata.Precision": 3,
+          "type": "cds.Timestamp"
+        },
+        "Subtotal": {
+          "type": "cds.Decimal",
+          "precision": 19,
+          "scale": 4
+        }
+      }
+    }
+  },
+  "meta": {
+    "creator": "CDS Compiler v6.9.2",
+    "compilerVersion": "6.9.2",
+    "compilerCsnFlavor": "inferred",
+    "flavor": "inferred"
+  },
+  "$version": "2.0"
+}
