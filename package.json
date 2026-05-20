@@ -17,13 +17,16 @@
   },
   "private": true,
   "cds": {
+    "server": {
+      "index": true
+    },
     "requires": {
       "Northwind": {
         "kind": "odata-v2",
         "model": "srv/external/Northwind",
         "credentials": {
           "destination": "Northwind",
-          "path":"/v2/northwind/northwind.svc/"
+          "path": "/v2/northwind/northwind.svc/"
         }
       },
       "[production]": {
